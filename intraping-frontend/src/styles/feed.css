@@ -1,0 +1,135 @@
+.feed-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Guideline card*/
+.guidelines-card {
+  max-width: 600px;
+  margin: 4rem auto;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.guidelines-card h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.guidelines-card ul {
+  text-align: left;
+  margin-bottom: 2rem;
+  color: #18181b;
+}
+
+.guidelines-card li {
+  margin-bottom: 0.75rem;
+}
+
+.guidelines-card button {
+  background: #060505;
+  color: #ffffff;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.guidelines-card button:hover {
+  background: #1c1c1d;
+}
+
+/* ------------------------ */
+
+/* =========================
+   FEED CONTAINER
+   ========================= */
+
+.feed-container {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* =========================
+   FEED HEADER
+   ========================= */
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.feed-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+/* =========================
+   EMPTY STATE
+   ========================= */
+
+.feed-empty {
+  background: #f4f4f5;
+  padding: 2.5rem;
+  border-radius: 16px;
+  text-align: center;
+  color: #52525b;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.feed-empty h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #18181b;
+}
+
+.feed-empty p {
+  font-size: 0.95rem;
+}
+
+/* =========================
+   POST CARD WRAPPER
+   ========================= */
+
+.post-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.08),
+    0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 640px) {
+  .feed-container {
+    margin: 1.5rem auto;
+  }
+
+  .feed-header h2 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,29 @@
+.footer {
+  background: #ffffff;
+  border-top: 1px solid #f3f4f6;
+  color: #6b7280;
+  padding: 3rem 2rem;
+  text-align: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.footer-links {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.footer-links a, .footer-links li {
+  color: #6b7280;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.footer-links a:hover, .footer-links li:hover {
+  color: #111827;
+}

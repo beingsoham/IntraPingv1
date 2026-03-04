@@ -1,0 +1,133 @@
+/* =========================
+   PAGE CONTAINER
+   ========================= */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 100%);
+  padding: 1rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+}
+
+/* =========================
+   LOGIN CARD
+   ========================= */
+
+.login-box {
+  background: #ffffff;
+  padding: 3rem;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 16px;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  text-align: center;
+}
+
+/* =========================
+   TITLE
+   ========================= */
+
+.login-box h2 {
+  font-size: 2.05rem;
+  margin-bottom: 2.75rem;
+  color: #000000;
+  font-weight: 600;
+}
+
+/* =========================
+   INPUTS
+   ========================= */
+
+.login-box input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  color: #18181b;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-box input::placeholder {
+  color: #71717a;
+}
+
+.login-box input:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   BUTTON
+   ========================= */
+
+.login-box button {
+  background: #060505;
+  color: #fefefe;
+  border: none;
+  padding: 0.95rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.login-box button:hover {
+  background: #1c1c1d;
+  transform: translateY(-1px);
+}
+
+.login-box button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================
+   ERROR & SUCCESS MESSAGES
+   ========================= */
+
+.login-error {
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #fecaca;
+}
+
+.login-success {
+  background: #f0fdf4;
+  color: #166534;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #bbf7d0;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 2rem;
+  }
+
+  .login-box h2 {
+    font-size: 1.9rem;
+  }
+}

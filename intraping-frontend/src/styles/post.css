@@ -1,0 +1,206 @@
+/* ======================
+   POST CARD
+====================== */
+.post-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.post-content {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #09090b;
+}
+
+/* ======================
+   POST ACTIONS
+====================== */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid #f4f4f5;
+  padding-top: 1rem;
+}
+
+/* Base button reset */
+.post-actions button {
+  border: none;
+  background: #f4f4f5;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+/* ======================
+   LIKE BUTTON
+====================== */
+.like-btn {
+  color: #3f3f46;
+}
+
+.like-btn:hover {
+  background: #e4e4e7;
+}
+
+.like-btn.liked {
+  background: #f6f7f9;
+  color: #19191a;
+  font-weight: 600;
+}
+
+.like-btn.liked:hover {
+  background: #e7e9eb;
+}
+
+/* ======================
+   DELETE BUTTON
+====================== */
+.delete-btn {
+  color: #991b1b;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+/* ======================
+   CREATE POST
+====================== */
+.create-post {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.create-post textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #d4d4d8;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.create-post textarea:focus {
+  border-color: #18181b;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.create-post button {
+  align-self: flex-end;
+  background: #000000;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-post button:hover {
+  background: #27272a;
+}
+
+/* ======================
+   COMMENT SECTION
+====================== */
+.view-comments-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.comment-list {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.comment {
+  font-size: 0.9rem;
+  color: #18181b;
+}
+
+.comment-author {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.comment-text {
+  color: #3f3f46;
+}
+
+.comment-input {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.comment-input input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #d4d4d8;
+  font-size: 0.9rem;
+}
+
+.comment-input button {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* ======================
+   COMMENT BUTTON
+====================== */
+.comment-btn {
+  color: #3f3f46;
+}
+
+.comment-btn:hover {
+  background: #e4e4e7;
+}
+/* ======================
+   AUTHOR NAME
+====================== */
+.post-author {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #18181b;
+  margin-bottom: 0.4rem;
+}

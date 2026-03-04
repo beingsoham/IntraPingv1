@@ -9,19 +9,26 @@ import '../styles/post.css';
 export default function PostCard({ post, onDelete, reloadPosts }) {
   const { token, user } = useContext(AuthContext);
 
-  // ✅ Hooks FIRST — ALWAYS
+  // ======================
+  // STATE
+  // ======================
   const [likes, setLikes] = useState(post?.likes?.length || 0);
   const [liked, setLiked] = useState(
     post?.likes?.includes(user?.id) || false
   );
   const [showComments, setShowComments] = useState(false);
 
-  // ✅ Guard AFTER hooks
   if (!post) return null;
 
-  /* ======================
-     LIKE / UNLIKE
-  ====================== */
+  // ======================
+  // DETERMINE AUTHOR NAME
+  // ======================
+  const authorName =
+    post.displayName || post.author?.realName || "Anonymous";
+
+  // ======================
+  // LIKE / UNLIKE
+  // ======================
   const likePost = async () => {
     try {
       const res = await api.put(
@@ -41,9 +48,9 @@ export default function PostCard({ post, onDelete, reloadPosts }) {
     }
   };
 
-  /* ======================
-     DELETE
-  ====================== */
+  // ======================
+  // DELETE POST
+  // ======================
   const deletePost = async () => {
     if (!window.confirm('Delete this post?')) return;
 
@@ -53,6 +60,7 @@ export default function PostCard({ post, onDelete, reloadPosts }) {
           Authorization: `Bearer ${token}`,
         },
       });
+
       onDelete(post._id);
     } catch {
       console.error('Delete failed');
@@ -61,19 +69,16 @@ export default function PostCard({ post, onDelete, reloadPosts }) {
 
   return (
     <div className="post-card">
+
       {/* AUTHOR */}
-      <p className="post-author">
-  {post.author?.role === 'teacher'
-    ? post.author.realName
-    : post.author?.displayName || 'Anonymous'}
-</p>
+      <p className="post-author">{authorName}</p>
 
-
-
+      {/* CONTENT */}
       <p className="post-content">{post.content}</p>
 
       {/* ACTIONS */}
       <div className="post-actions">
+
         {/* LIKE */}
         <button
           className={`like-btn ${liked ? 'liked' : ''}`}
@@ -87,7 +92,7 @@ export default function PostCard({ post, onDelete, reloadPosts }) {
           <span>{likes}</span>
         </button>
 
-        {/* COMMENT ICON */}
+        {/* COMMENT BUTTON */}
         <button
           className="comment-btn"
           onClick={() => setShowComments(!showComments)}
@@ -97,12 +102,16 @@ export default function PostCard({ post, onDelete, reloadPosts }) {
         </button>
 
         {/* DELETE */}
-        <button className="delete-btn" onClick={deletePost}>
+        <button
+          className="delete-btn"
+          onClick={deletePost}
+        >
           Delete
         </button>
+
       </div>
 
-      {/* COMMENTS SECTION */}
+      {/* COMMENTS */}
       {showComments && (
         <>
           <CommentList postId={post._id} />
@@ -112,6 +121,7 @@ export default function PostCard({ post, onDelete, reloadPosts }) {
           />
         </>
       )}
+
     </div>
   );
 }

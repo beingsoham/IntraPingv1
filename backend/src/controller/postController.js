@@ -1,46 +1,61 @@
 const Post = require('../model/Post');
 const Comment = require('../model/Comment');
+const User = require('../model/User');
 const { checkContent } = require('../utils/contentModeration');
 
 // CREATE POST
 exports.createPost = async (req, res) => {
   try {
     const { content } = req.body;
-    // pre-moderation
+
+    // content moderation
     const verdict = checkContent(content);
     if (!verdict.ok) {
       return res.status(400).json({ message: verdict.reason });
     }
 
+    // get logged in user
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // create post with frozen name
     const post = await Post.create({
       content,
-      author: req.user.id
+      author: req.user.id,
+      displayName:
+        user.role === "teacher"
+          ? user.realName
+          : user.displayName
     });
 
-    // Populate author before returning - fetch all needed fields
-    const populatedPost = await Post.findById(post._id).populate('author', 'role displayName realName');
+    // return populated role only
+    const populatedPost = await Post.findById(post._id)
+      .populate("author", "role");
 
     res.status(201).json(populatedPost);
-  }
-   catch (error) {
+
+  } catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
 
-// GET POSTS (WITH COMMENT COUNT)
+
+// GET POSTS
 exports.getPosts = async (req, res) => {
   try {
-    const posts = await Post.find()
-  .sort({ createdAt: -1 })
-  .populate('author', 'role displayName realName');   // will display realName for teachers and displayName for anonymous students 
 
+    const posts = await Post.find()
+      .sort({ createdAt: -1 })
+.populate("author", "role realName")
     const postsWithCounts = await Promise.all(
       posts.map(async (post) => {
+
         const commentsCount = await Comment.countDocuments({
           post: post._id
         });
-
-        console.log("Post author data:", post.author);
 
         return {
           ...post.toObject(),
@@ -50,44 +65,51 @@ exports.getPosts = async (req, res) => {
     );
 
     res.json(postsWithCounts);
+
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
+
 
 // DELETE POST
 exports.deletePost = async (req, res) => {
   try {
+
     const post = await Post.findById(req.params.id);
 
     if (!post) {
-      return res.status(404).json({ message: 'Post not found' });
+      return res.status(404).json({ message: "Post not found" });
     }
 
     if (
-      req.user.role === 'teacher' ||
+      req.user.role === "teacher" ||
       post.author.toString() === req.user.id
     ) {
       await post.deleteOne();
-      return res.json({ message: 'Post deleted' });
+      return res.json({ message: "Post deleted" });
     }
 
-    res.status(403).json({ message: 'Not allowed' });
+    res.status(403).json({ message: "Not allowed" });
+
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
 
+
 // LIKE / UNLIKE
 exports.toggleLike = async (req, res) => {
   try {
+
     const post = await Post.findById(req.params.id);
 
     if (!post) {
-      return res.status(404).json({ message: 'Post not found' });
+      return res.status(404).json({ message: "Post not found" });
     }
 
     const userId = req.user.id;
+
     const alreadyLiked = post.likes.some(
       (id) => id.toString() === userId
     );
@@ -106,6 +128,7 @@ exports.toggleLike = async (req, res) => {
       likes: post.likes.length,
       likedByUser: !alreadyLiked
     });
+
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

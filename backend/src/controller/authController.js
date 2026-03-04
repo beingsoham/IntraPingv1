@@ -119,20 +119,23 @@ exports.verifyStudentPassword = async (req, res) => {
 
     const displayName = generateAnonName(student._id);
 
-    let user = await User.findOne({ enrollmentNo });
+    let user = await User.findOne({ email });
 
-    if (!user) {
-      user = await User.create({
-        role: 'student',
-        enrollmentNo,
-        email,
-        isAnonymous: true,
-        displayName
-      });
-    } else if (!user.displayName) {
-      user.displayName = displayName;
-      await user.save();
-    }
+if (!user) {
+  user = await User.create({
+    role: 'student',
+    enrollmentNo,
+    email,
+    isAnonymous: true,
+    displayName
+  });
+} else {
+  // update missing fields
+  if (!user.displayName) user.displayName = displayName;
+  if (!user.enrollmentNo) user.enrollmentNo = enrollmentNo;
+
+  await user.save();
+}
 
     const token = jwt.sign(
       { id: user._id, role: user.role },

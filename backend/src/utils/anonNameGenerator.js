@@ -14,7 +14,7 @@ exports.generateAnonName = (userId) => {
   const hash = hashString(userId.toString());
 
   const adj = adjectives[hash % adjectives.length];
-  const noun = nouns[hash % nouns.length];
+  const noun = nouns[(hash >> 3) % nouns.length]; // 👈 shifted hash
   const num = hash % 10000;
 
   return `${adj}${noun}${num}`;

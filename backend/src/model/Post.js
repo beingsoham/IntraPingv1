@@ -7,11 +7,18 @@ const postSchema = new mongoose.Schema(
       required: true,
       maxlength: 280
     },
+
     author: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true
     },
+
+    displayName: {        // 👈 freeze name here
+      type: String,
+      required: true
+    },
+
     likes: [
       {
         type: mongoose.Schema.Types.ObjectId,

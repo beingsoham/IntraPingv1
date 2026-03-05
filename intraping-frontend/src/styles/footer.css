@@ -1,29 +1,65 @@
 .footer {
-  background: #ffffff;
-  border-top: 1px solid #f3f4f6;
-  color: #6b7280;
-  padding: 3rem 2rem;
-  text-align: center;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.footer-links {
-  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 2.5rem;
   display: flex;
-  justify-content: center;
-  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  font-size: 0.9rem;
+  gap: 1.2rem;
+  background: var(--bg);
+}
+
+/* ── LOGO ── */
+.footer-logo {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--text-faint);
+}
+
+/* ── COPYRIGHT ── */
+.footer-copy {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  letter-spacing: 0.01em;
+}
+
+/* ── LINKS ── */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.footer-links li,
+.footer-links a {
+  font-size: 0.78rem;
   font-weight: 500;
-}
-
-.footer-links a, .footer-links li {
-  color: #6b7280;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: var(--text-secondary);
   cursor: pointer;
+  transition: color 0.2s;
+  text-decoration: none;
 }
 
-.footer-links a:hover, .footer-links li:hover {
-  color: #111827;
+.footer-links li:hover,
+.footer-links a:hover {
+  color: var(--text);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .footer-links {
+    justify-content: center;
+    gap: 1.2rem;
+  }
 }

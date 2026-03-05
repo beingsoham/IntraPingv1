@@ -1,79 +1,335 @@
+/* ═══════════════════════════════
+   PAGE
+═══════════════════════════════ */
 .about-container {
+  background: var(--bg);
   min-height: 100vh;
-  padding: 4rem 2rem;
-  background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f3f4f6 100%);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  display: flex;
-  justify-content: center;
+  padding-top: 68px;
 }
 
-.about-content {
-  max-width: 800px;
-  width: 100%;
-}
-
-.info-section {
-  margin-bottom: 4rem;
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.about-hero {
+  padding: 6rem 2rem 4.5rem;
   text-align: center;
-  animation: fade-in-up 0.6s ease-out;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-hero-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.about-hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-hero h1 em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.45em;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+  margin-top: 0.5em;
+}
+
+.about-hero p {
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════
+   CONTENT
+═══════════════════════════════ */
+.about-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+/* ═══════════════════════════════
+   INFO SECTIONS
+═══════════════════════════════ */
+.info-section {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 3rem;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-section-tag {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding-top: 0.3rem;
 }
 
 .info-section h2 {
-  font-size: 2.5rem;
+  font-family: var(--sans);
+  font-size: 1.45rem;
   font-weight: 800;
-  color: #111827;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 0.85rem;
 }
 
 .info-section p {
-  font-size: 1.125rem;
-  line-height: 1.75;
-  color: #4b5563;
+  font-size: 0.93rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.8;
 }
 
+/* ═══════════════════════════════
+   FEATURES SECTION
+═══════════════════════════════ */
 .features-section {
-  text-align: center;
-  animation: fade-in-up 0.8s ease-out;
+  padding: 3.5rem 0 0;
 }
 
-.features-section h2 {
-  font-size: 2.5rem;
+.features-section-header {
+  margin-bottom: 2.5rem;
+}
+
+.features-section-header span {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 0.7rem;
+}
+
+.features-section-header h2 {
+  font-family: var(--sans);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 800;
-  color: #111827;
-  margin-bottom: 2rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1.1;
 }
 
+/* ═══════════════════════════════
+   FEATURE CARDS GRID
+═══════════════════════════════ */
 .feature-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
 }
 
+/* ═══════════════════════════════
+   FEATURE CARD
+═══════════════════════════════ */
 .feature-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  text-align: left;
-  border: 1px solid #e5e7eb;
+  position: relative;
+  padding: 2rem 1.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: default;
+  overflow: hidden;
+  /* fixed height so card doesn't resize */
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* shimmer sweep on hover */
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0a0a0a 50%, transparent);
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border-color: #0a0a0a;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
 }
 
+.feature-card:hover::before {
+  transform: translateX(100%);
+}
+
+/* ── TOP ROW (num + icon) ── */
+.feature-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: auto;
+  padding-bottom: 1.2rem;
+}
+
+.feature-card-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+
+.feature-card-icon {
+  display: block;
+  color: var(--text-secondary);
+  transition: transform 0.35s ease, color 0.3s;
+  flex-shrink: 0;
+}
+
+.feature-card:hover .feature-card-icon {
+  transform: scale(1.15) rotate(-6deg);
+  color: var(--text);
+}
+
+/* ── TITLE — always visible ── */
 .feature-card h3 {
-  font-size: 1.25rem;
+  font-family: var(--sans);
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #111827;
-  margin-bottom: 0.75rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transition: color 0.3s;
+  margin: 0;
 }
 
+/* ── DESCRIPTION — hidden by default, reveals on hover ── */
 .feature-card p {
-  color: #6b7280;
-  line-height: 1.5;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-weight: 300;
+  margin: 0;
+
+  /* hidden state */
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(8px);
+  transition:
+    max-height 0.4s ease,
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    margin-top 0.35s ease,
+    color 0.3s;
+}
+
+/* revealed state */
+.feature-card:hover p {
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 0.55rem;
+  color: #555555;
+}
+
+/* ── ARROW — hidden by default ── */
+.feature-card-arrow {
+  font-size: 0.95rem;
+  display: inline-block;
+  margin-top: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.35s ease,
+    opacity 0.3s ease,
+    margin-top 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s;
+  color: var(--text-faint);
+}
+
+.feature-card:hover .feature-card-arrow {
+  max-height: 40px;
+  opacity: 1;
+  margin-top: 1rem;
+  transform: translateX(4px);
+  color: #0a0a0a;
+}
+
+/* ── TEXT COLOUR INVERSION ON HOVER ── */
+.feature-card:hover .feature-card-num  { color: #999999; }
+.feature-card:hover .feature-card-icon { filter: none; }
+.feature-card:hover h3                 { color: #0a0a0a !important; }
+.feature-card:hover p                  { color: #555555 !important; }
+.feature-card:hover .feature-card-arrow { color: #0a0a0a !important; }
+
+/* ═══════════════════════════════
+   ANIMATIONS
+═══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════
+   MOBILE
+═══════════════════════════════ */
+@media (max-width: 900px) {
+  .feature-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .about-hero    { padding: 4rem 1.5rem 3rem; }
+  .about-content { padding: 0 1.5rem 4rem; }
+
+  .info-section {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 2.5rem 0;
+  }
+
+  .feature-cards { grid-template-columns: 1fr; }
+
+  /* on mobile just always show description since no hover */
+  .feature-card p {
+    max-height: 120px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 0.55rem;
+    color: var(--text-secondary);
+  }
+
+  .feature-card-arrow {
+    max-height: 40px;
+    opacity: 1;
+    margin-top: 1rem;
+  }
 }

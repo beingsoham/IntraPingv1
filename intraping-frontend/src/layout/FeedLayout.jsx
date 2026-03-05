@@ -6,13 +6,17 @@ import '../styles/layout.css';
 export default function FeedLayout() {
   return (
     <div className="feed-layout">
+
       <Sidebar />
+
       <div className="feed-main">
         <Topbar />
-        <div className="feed-content">
+
+        <main className="feed-content">
           <Outlet />
-        </div>
+        </main>
       </div>
+
     </div>
   );
 }

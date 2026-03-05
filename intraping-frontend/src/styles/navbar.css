@@ -1,39 +1,121 @@
 .navbar {
-  height: 72px;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2rem;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 0 2.5rem;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
 }
 
+/* ── LOGO ── */
 .nav-left {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #111827;
-  letter-spacing: -0.03em;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
 }
 
+.nav-logo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  flex-shrink: 0;
+  animation: logoPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.7); }
+}
+
+/* ── LINKS ── */
 .nav-links {
   display: flex;
-  gap: 6rem;
+  gap: 2.5rem;
   list-style: none;
 }
 
 .nav-links li {
-  cursor: pointer;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: #5d6169;
-  transition: color 0.2s ease;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s;
 }
 
-.nav-links li:hover {
-  color: #111827;
+.nav-links li:hover { color: var(--text); }
+
+/* ── CTA ── */
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #fff;
+  background: #0a0a0a;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+/* ── MOBILE ── */
+.mobile-menu-icon {
+  display: none;
+  font-size: 1.3rem;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 1rem 1.5rem;
+  }
+
+  .mobile-menu-icon { display: block; }
+  .nav-cta { display: none; }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0 0.25rem;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .nav-links li {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-icon { display: none; }
 }

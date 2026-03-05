@@ -5,6 +5,7 @@ import TeacherLogin from './pages/TeacherLogin';
 import StudentLogin from './pages/StudentLogin';
 import StudentVerify from './pages/StudentVerify';
 import About from './pages/About';
+import Contact from './pages/Contact';
 
 // Layout
 // FeedLayout lives in `src/layout/FeedLayout.jsx` (not under components)
@@ -25,6 +26,7 @@ function App() {
       <Route path="/login/teacher" element={<TeacherLogin />} />
       <Route path="/login/student" element={<StudentLogin />} />
       <Route path="/login/student/verify" element={<StudentVerify />} />
+<Route path="/contact" element={<Contact />} />
       <Route path="/about" element={<About />} />
 
       {/* Feed layout with nested routes */}

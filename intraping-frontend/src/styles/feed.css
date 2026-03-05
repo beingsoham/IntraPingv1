@@ -1,135 +1,162 @@
-.feed-container {
-  max-width: 600px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-
-/* Guideline card*/
-.guidelines-card {
-  max-width: 600px;
-  margin: 4rem auto;
-  background: #ffffff;
-  padding: 2.5rem;
-  border-radius: 16px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-
-.guidelines-card h2 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.guidelines-card ul {
-  text-align: left;
-  margin-bottom: 2rem;
-  color: #18181b;
-}
-
-.guidelines-card li {
-  margin-bottom: 0.75rem;
-}
-
-.guidelines-card button {
-  background: #060505;
-  color: #ffffff;
-  padding: 0.9rem 2rem;
-  border-radius: 8px;
-  border: none;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.guidelines-card button:hover {
-  background: #1c1c1d;
-}
-
-/* ------------------------ */
-
-/* =========================
+/* ═══════════════════════════════
    FEED CONTAINER
-   ========================= */
-
+═══════════════════════════════ */
 .feed-container {
-  max-width: 900px;
-  margin: 2.5rem auto;
-  padding: 0 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.2rem;
 }
 
-/* =========================
+/* ═══════════════════════════════
    FEED HEADER
-   ========================= */
-
+═══════════════════════════════ */
 .feed-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.feed-header-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 0.3rem;
 }
 
 .feed-header h2 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #18181b;
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
 }
 
-/* =========================
+/* ═══════════════════════════════
    EMPTY STATE
-   ========================= */
-
+═══════════════════════════════ */
 .feed-empty {
-  background: #f4f4f5;
-  padding: 2.5rem;
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 4rem 2rem;
   text-align: center;
-  color: #52525b;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  background: var(--bg-1);
+}
+
+.feed-empty-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text-faint);
+  display: flex;
+  justify-content: center;
 }
 
 .feed-empty h3 {
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-  color: #18181b;
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
 }
 
 .feed-empty p {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 300;
 }
 
-/* =========================
-   POST CARD WRAPPER
-   ========================= */
-
-.post-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.08),
-    0 4px 6px -2px rgba(0, 0, 0, 0.04);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+/* ═══════════════════════════════
+   GUIDELINES CARD
+═══════════════════════════════ */
+.guidelines-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  background: var(--bg);
+  animation: fadeUp 0.5s ease both;
 }
 
-.post-card:hover {
+.guidelines-card-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.guidelines-card h2 {
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.guidelines-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.guidelines-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.guidelines-list-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  padding-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.guidelines-card button {
+  background: var(--text);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-full);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.guidelines-card button:hover {
+  background: #333;
   transform: translateY(-2px);
-  box-shadow:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-/* =========================
+/* ═══════════════════════════════
+   ANIMATIONS
+═══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════
    MOBILE
-   ========================= */
-
+═══════════════════════════════ */
 @media (max-width: 640px) {
-  .feed-container {
-    margin: 1.5rem auto;
-  }
-
-  .feed-header h2 {
-    font-size: 1.5rem;
-  }
+  .guidelines-card { padding: 2rem 1.5rem; }
+  .feed-header h2  { font-size: 1.3rem; }
 }
